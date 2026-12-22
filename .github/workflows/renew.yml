@@ -4,7 +4,7 @@ name: DigitalPlat-Auto-Renew
 # 并可通过 Telegram、PushPlus 推送。
 on:
   schedule:
-    - cron: '23 16 1 * *'
+    - cron: '23 2 1 * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -80,7 +80,7 @@ jobs:
           DIGITALPLAT_TZ_OFFSET: ${{ vars.DIGITALPLAT_TZ_OFFSET }}
           DIGITALPLAT_API_BASE_URL: ${{ vars.DIGITALPLAT_API_BASE_URL }}
           DIGITALPLAT_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-          DIGITALPLAT_ONLY: ${{ github.event.inputs.only }}
+          DIGITALPLAT_ONLY: ${{ github.event.inputs.only || vars.DIGITALPLAT_ONLY || 'xyzai.qzz.io' }}
         run: python renew_domains.py
 
       # GitHub 会在公开仓库 60 天无提交后自动停用定时工作流（schedule 触发的运行不算活动）。

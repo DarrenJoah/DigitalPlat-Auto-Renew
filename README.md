@@ -55,6 +55,7 @@ DigitalPlat 免费域名自动续期助手
    | `TELEGRAM_CHAT_ID` | ❌ | Telegram 目标会话 ID |
    | `PUSHPLUS_TOKEN` | ❌ | PushPlus Token |
    | `PUSHPLUS_TOPIC` | ❌ | PushPlus 群组编码 |
+   | `SLACK_WEBHOOK_URL` | ❌ | Slack Incoming Webhook；配置后，成功运行时发送到该 Webhook 绑定的频道 |
 
 4. （可选）在 **Variables** 里添加非敏感配置，不配则用默认值：
 

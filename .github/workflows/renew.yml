@@ -83,6 +83,23 @@ jobs:
           DIGITALPLAT_ONLY: ${{ github.event.inputs.only || vars.DIGITALPLAT_ONLY || 'xyzai.qzz.io' }}
         run: python renew_domains.py
 
+      - name: Notify Slack on success
+        if: success() && steps.check_env.outputs.skip != 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "::warning::未配置 SLACK_WEBHOOK_URL，跳过 Slack 成功通知。"
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg text "✅ DigitalPlat 域名续期任务运行成功\n仓库：${GITHUB_REPOSITORY}\n域名：xyzai.qzz.io\n运行记录：https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            '{text: $text}')
+          curl --fail-with-body --silent --show-error --retry 2 \
+            -H 'Content-Type: application/json' \
+            --data "$payload" \
+            "$SLACK_WEBHOOK_URL"
+
       # GitHub 会在公开仓库 60 天无提交后自动停用定时工作流（schedule 触发的运行不算活动）。
       # 每月写一个时间戳并提交，确保定时任务不会被静默停用。
       - name: Keep scheduled workflow enabled
